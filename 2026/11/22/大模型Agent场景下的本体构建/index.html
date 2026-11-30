@@ -26,16 +26,16 @@
 <meta name="keywords" content="agent,ontology,本体论">
 <meta property="og:type" content="article">
 <meta property="og:title" content="当大模型要学会&quot;讲道理&quot;：Agent 场景下的本体构建">
-<meta property="og:url" content="https://imonce.github.io/2026/11/30/大模型Agent场景下的本体构建/index.html">
+<meta property="og:url" content="https://imonce.github.io/2026/11/22/大模型Agent场景下的本体构建/index.html">
 <meta property="og:site_name" content="C_Meng PSNA">
 <meta property="og:description" content="开场：一个让人抓狂的 Agent假设你做了一个”书店客服 Agent”。用户在对话框里说：  “帮我找找刘慈欣写的、2020 年之后出版的那本《三体》续作。”  模型很热情地回答了，还附上了价格和库存。看起来很完美——直到你发现：它把《三体》和《三体Ⅱ·黑暗森林》搞混了，”续作”这个词它理解成了”同一个作者的另一本书”，库存数字是从上一轮对话里编出来的。 问题出在哪里？不是模型不够聪明，而是它不知">
 <meta property="og:locale" content="default">
-<meta property="og:updated_time" content="2026-11-30T14:49:42.117Z">
+<meta property="og:updated_time" content="2026-11-30T14:51:59.537Z">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="当大模型要学会&quot;讲道理&quot;：Agent 场景下的本体构建">
 <meta name="twitter:description" content="开场：一个让人抓狂的 Agent假设你做了一个”书店客服 Agent”。用户在对话框里说：  “帮我找找刘慈欣写的、2020 年之后出版的那本《三体》续作。”  模型很热情地回答了，还附上了价格和库存。看起来很完美——直到你发现：它把《三体》和《三体Ⅱ·黑暗森林》搞混了，”续作”这个词它理解成了”同一个作者的另一本书”，库存数字是从上一轮对话里编出来的。 问题出在哪里？不是模型不够聪明，而是它不知">
 
-<link rel="canonical" href="https://imonce.github.io/2026/11/30/大模型Agent场景下的本体构建/">
+<link rel="canonical" href="https://imonce.github.io/2026/11/22/大模型Agent场景下的本体构建/">
 
 
 <script id="page-configurations">
@@ -199,7 +199,7 @@
   
   
   <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="default">
-    <link itemprop="mainEntityOfPage" href="https://imonce.github.io/2026/11/30/大模型Agent场景下的本体构建/">
+    <link itemprop="mainEntityOfPage" href="https://imonce.github.io/2026/11/22/大模型Agent场景下的本体构建/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/C_Meng.png">
@@ -221,10 +221,16 @@
                 <i class="far fa-calendar"></i>
               </span>
               <span class="post-meta-item-text">Posted on</span>
-              
 
-              <time title="Created: 2026-11-30 22:45:33 / Modified: 22:49:42" itemprop="dateCreated datePublished" datetime="2026-11-30T22:45:33+08:00">2026-11-30</time>
+              <time title="Created: 2026-11-22 22:45:33" itemprop="dateCreated datePublished" datetime="2026-11-22T22:45:33+08:00">2026-11-22</time>
             </span>
+              <span class="post-meta-item">
+                <span class="post-meta-item-icon">
+                  <i class="far fa-calendar-check"></i>
+                </span>
+                <span class="post-meta-item-text">Edited on</span>
+                <time title="Modified: 2026-11-30 22:51:59" itemprop="dateModified" datetime="2026-11-30T22:51:59+08:00">2026-11-30</time>
+              </span>
 
           
             <span class="post-meta-item" title="Views" id="busuanzi_container_page_pv" style="display: none;">
@@ -242,8 +248,8 @@
       </span>
       <span class="post-meta-item-text">Valine: </span>
     
-    <a title="valine" href="/2026/11/30/大模型Agent场景下的本体构建/#valine-comments" itemprop="discussionUrl">
-      <span class="post-comments-count valine-comment-count" data-xid="/2026/11/30/大模型Agent场景下的本体构建/" itemprop="commentCount"></span>
+    <a title="valine" href="/2026/11/22/大模型Agent场景下的本体构建/#valine-comments" itemprop="discussionUrl">
+      <span class="post-comments-count valine-comment-count" data-xid="/2026/11/22/大模型Agent场景下的本体构建/" itemprop="commentCount"></span>
     </a>
   </span>
   
@@ -265,6 +271,7 @@
 <p>模型很热情地回答了，还附上了价格和库存。看起来很完美——直到你发现：它把《三体》和《三体Ⅱ·黑暗森林》搞混了，”续作”这个词它理解成了”同一个作者的另一本书”，库存数字是从上一轮对话里编出来的。</p>
 <p>问题出在哪里？不是模型不够聪明，而是它不知道<strong>在你的业务里，”书””作者””续作””库存”这些词各自指什么、彼此之间是什么关系、哪些说法是合法的</strong>。它有的是语言直觉，缺的是一份明确的”世界说明书”。</p>
 <p>这份说明书，在人工智能领域有一个古老的名字：<strong>本体（Ontology）</strong>。</p>
+<a id="more"></a>
 <hr>
 <h1 id="一、三千年的搬家史：本体论是怎么从哲学走进代码的"><a href="#一、三千年的搬家史：本体论是怎么从哲学走进代码的" class="headerlink" title="一、三千年的搬家史：本体论是怎么从哲学走进代码的"></a>一、三千年的搬家史：本体论是怎么从哲学走进代码的</h1><p>“本体论”不是互联网时代的新词，它比计算机老了两千多年。它的旅程大致可以分为三段。</p>
 <h2 id="第一段：哲学家的追问（公元前-4-世纪-—-19-世纪）"><a href="#第一段：哲学家的追问（公元前-4-世纪-—-19-世纪）" class="headerlink" title="第一段：哲学家的追问（公元前 4 世纪 — 19 世纪）"></a>第一段：哲学家的追问（公元前 4 世纪 — 19 世纪）</h2><p>公元前 4 世纪，亚里士多德在《范畴篇》里干了件事：把世界上一切”存在的东西”分成十类——实体、数量、性质、关系、地点、时间、姿态、状态、动作、遭受。这是人类第一次系统地回答”世界由哪几种东西构成”。</p>
