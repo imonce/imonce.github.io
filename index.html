@@ -122,7 +122,7 @@
   </li>
         <li class="menu-item menu-item-tags">
 
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags<span class="badge">270</span></a>
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags<span class="badge">272</span></a>
 
   </li>
         <li class="menu-item menu-item-categories">
@@ -132,7 +132,7 @@
   </li>
         <li class="menu-item menu-item-archives">
 
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives<span class="badge">158</span></a>
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives<span class="badge">159</span></a>
 
   </li>
         <li class="menu-item menu-item-sitemap">
@@ -192,6 +192,600 @@
 
           <div class="content index posts-expand">
             
+      
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="default">
+    <link itemprop="mainEntityOfPage" href="https://imonce.github.io/2026/11/30/大模型Agent场景下的本体构建/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/C_Meng.png">
+      <meta itemprop="name" content="C_Meng">
+      <meta itemprop="description" content="This site is primarily used for personal note-taking, and some content are from open access, with sources clearly indicated. If there are any copyright issues, please feel free to contact us. 本站主要用于个人笔记记录，存在部分内容引用，均已表明出处，如存在版权问题，敬请联系。">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="C_Meng PSNA">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          
+            <a href="/2026/11/30/大模型Agent场景下的本体构建/" class="post-title-link" itemprop="url">当大模型要学会"讲道理"：Agent 场景下的本体构建</a>
+        </h2>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">Posted on</span>
+              
+
+              <time title="Created: 2026-11-30 22:45:33 / Modified: 22:49:42" itemprop="dateCreated datePublished" datetime="2026-11-30T22:45:33+08:00">2026-11-30</time>
+            </span>
+
+          
+  
+  <span class="post-meta-item">
+    
+      <span class="post-meta-item-icon">
+        <i class="far fa-comment"></i>
+      </span>
+      <span class="post-meta-item-text">Valine: </span>
+    
+    <a title="valine" href="/2026/11/30/大模型Agent场景下的本体构建/#valine-comments" itemprop="discussionUrl">
+      <span class="post-comments-count valine-comment-count" data-xid="/2026/11/30/大模型Agent场景下的本体构建/" itemprop="commentCount"></span>
+    </a>
+  </span>
+  
+  
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+          
+          
+          <h1 id="开场：一个让人抓狂的-Agent"><a href="#开场：一个让人抓狂的-Agent" class="headerlink" title="开场：一个让人抓狂的 Agent"></a>开场：一个让人抓狂的 Agent</h1><p>假设你做了一个”书店客服 Agent”。用户在对话框里说：</p>
+<blockquote>
+<p>“帮我找找刘慈欣写的、2020 年之后出版的那本《三体》续作。”</p>
+</blockquote>
+<p>模型很热情地回答了，还附上了价格和库存。看起来很完美——直到你发现：它把《三体》和《三体Ⅱ·黑暗森林》搞混了，”续作”这个词它理解成了”同一个作者的另一本书”，库存数字是从上一轮对话里编出来的。</p>
+<p>问题出在哪里？不是模型不够聪明，而是它不知道<strong>在你的业务里，”书””作者””续作””库存”这些词各自指什么、彼此之间是什么关系、哪些说法是合法的</strong>。它有的是语言直觉，缺的是一份明确的”世界说明书”。</p>
+<p>这份说明书，在人工智能领域有一个古老的名字：<strong>本体（Ontology）</strong>。</p>
+<hr>
+<h1 id="一、三千年的搬家史：本体论是怎么从哲学走进代码的"><a href="#一、三千年的搬家史：本体论是怎么从哲学走进代码的" class="headerlink" title="一、三千年的搬家史：本体论是怎么从哲学走进代码的"></a>一、三千年的搬家史：本体论是怎么从哲学走进代码的</h1><p>“本体论”不是互联网时代的新词，它比计算机老了两千多年。它的旅程大致可以分为三段。</p>
+<h2 id="第一段：哲学家的追问（公元前-4-世纪-—-19-世纪）"><a href="#第一段：哲学家的追问（公元前-4-世纪-—-19-世纪）" class="headerlink" title="第一段：哲学家的追问（公元前 4 世纪 — 19 世纪）"></a>第一段：哲学家的追问（公元前 4 世纪 — 19 世纪）</h2><p>公元前 4 世纪，亚里士多德在《范畴篇》里干了件事：把世界上一切”存在的东西”分成十类——实体、数量、性质、关系、地点、时间、姿态、状态、动作、遭受。这是人类第一次系统地回答”世界由哪几种东西构成”。</p>
+<p>此后两千年，”本体论”（ontology）一直是形而上学的一个分支，研究”存在本身”。它的核心追问很朴素：<strong>什么东西算是真正存在的？它们按什么层次组织？</strong></p>
+<h2 id="第二段：词的出现与定型（17-世纪-—-19-世纪）"><a href="#第二段：词的出现与定型（17-世纪-—-19-世纪）" class="headerlink" title="第二段：词的出现与定型（17 世纪 — 19 世纪）"></a>第二段：词的出现与定型（17 世纪 — 19 世纪）</h2><p>“ontologia”这个词是近代才被造出来的。学界普遍认为，1606 年德国学者 Jacob Lorhard 在《Ogdoas Scholastica》中最早把它写进书面（也有学者追溯到更早的构词尝试）；到 18 世纪，它已经进入欧洲的哲学词典，英语世界的使用一般被认为始于 1721 年前后的英文词典，具体首现年份仍有争议。康德、沃尔夫、黑格尔等人把它固定为”关于一般存在者的学问”。</p>
+<p>请注意这一段的关键变化：本体论从”世界是什么”转向了”<strong>我们用什么范畴体系去描述世界</strong>“。这一步，为它后来变成工程问题埋下了伏笔。</p>
+<h2 id="第三段：变成可计算的工程件（20-世纪-60-年代-—-今天）"><a href="#第三段：变成可计算的工程件（20-世纪-60-年代-—-今天）" class="headerlink" title="第三段：变成可计算的工程件（20 世纪 60 年代 — 今天）"></a>第三段：变成可计算的工程件（20 世纪 60 年代 — 今天）</h2><p>计算机出现后，人们发现”用一套明确的范畴去描述某个领域”这件事，正好是机器需要的。于是本体论被”搬”进了人工智能：</p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>事件</th>
+<th>为什么重要</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1968</td>
+<td>Quillian 提出语义网络（semantic network）</td>
+<td>第一次用”节点+边”表示概念与关系</td>
+</tr>
+<tr>
+<td>1974</td>
+<td>Minsky 提出框架（frame）理论</td>
+<td>概念可以带”属性槽”，为后来的类与属性铺路</td>
+</tr>
+<tr>
+<td>1984</td>
+<td>Doug Lenat 启动 Cyc 工程</td>
+<td>试图手工编码全人类常识，成为”本体工程”的活教材</td>
+</tr>
+<tr>
+<td>1985</td>
+<td>KL-ONE 描述逻辑系统问世</td>
+<td>让”概念包含关系”可以被形式化推理</td>
+</tr>
+<tr>
+<td>1993</td>
+<td>Gruber 给出被引用最多的定义</td>
+<td>本体正式成为信息科学术语（详见下一节）</td>
+</tr>
+<tr>
+<td>1998</td>
+<td>Studer 等人修订定义</td>
+<td>补上”formal”与”shared”，定义定型至今</td>
+</tr>
+<tr>
+<td>1999 / 2004 / 2009</td>
+<td>RDF → OWL → OWL 2 相继成为 W3C 标准</td>
+<td>本体有了统一的交换格式与推理语义</td>
+</tr>
+<tr>
+<td>2001</td>
+<td>《科学美国人》刊出”语义网”愿景</td>
+<td>本体从实验室走向万维网</td>
+</tr>
+<tr>
+<td>2011 / 2012</td>
+<td>schema.org、Google 知识图谱、Wikidata 相继出现</td>
+<td>本体以”轻量词表”的形态大规模落地</td>
+</tr>
+<tr>
+<td>2020s</td>
+<td>大模型与知识图谱结合、GraphRAG、MCP 协议</td>
+<td>本体重回舞台中央，成了 Agent 的”约束层”</td>
+</tr>
+</tbody></table>
+<p><strong>一句话总结这条线</strong>：哲学提供了”如何分类世界”的思维方法，人工智能把它变成了”如何让机器共享一套概念”的工程问题，万维网标准给了它统一的文件格式，而大模型时代的 Agent 给了它新的、也是更迫切的需求场景。</p>
+<blockquote>
+<p>顺带说个有趣的细节：今天你在做 Agent 时写下的一段工具参数 schema（比如”genre 只能取[科幻, 历史, 童书]”），本质上就是一次微型本体建模——只是很多人没意识到自己在做本体。</p>
+</blockquote>
+<hr>
+<h1 id="二、本体到底是什么：一份”共享的概念说明书”"><a href="#二、本体到底是什么：一份”共享的概念说明书”" class="headerlink" title="二、本体到底是什么：一份”共享的概念说明书”"></a>二、本体到底是什么：一份”共享的概念说明书”</h1><h2 id="2-1-那句被引用了几万次的话"><a href="#2-1-那句被引用了几万次的话" class="headerlink" title="2.1 那句被引用了几万次的话"></a>2.1 那句被引用了几万次的话</h2><p>1993 年，Thomas Gruber 给本体下了一个极简定义：</p>
+<blockquote>
+<p><strong>An ontology is an explicit specification of a conceptualization.</strong><br>（本体是对某一概念化的明确规格说明。）</p>
+</blockquote>
+<p>1998 年，Studer、Benjamins 和 Fensel 在此基础上补了两个限定词，形成了今天通用的版本：</p>
+<p>$$\text{Ontology} = \text{a formal, explicit specification of a shared conceptualization}$$</p>
+<p>这个定义里的四个词，每一个都在排除一种常见的误解：</p>
+<table>
+<thead>
+<tr>
+<th>关键词</th>
+<th>含义</th>
+<th>排除了什么误解</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>conceptualization</strong>（概念化）</td>
+<td>对某个领域里”有哪些对象、哪些关系”的抽象理解</td>
+<td>本体不是数据本身，而是对数据的”看法”</td>
+</tr>
+<tr>
+<td><strong>explicit</strong>（显式）</td>
+<td>概念和约束必须写出来，不能只存在于专家脑子里</td>
+<td>口头约定、默认共识不算本体</td>
+</tr>
+<tr>
+<td><strong>formal</strong>（形式化）</td>
+<td>要能被机器解析和推理，不是一段散文</td>
+<td>一份 Word 版”术语说明”不算本体</td>
+</tr>
+<tr>
+<td><strong>shared</strong>（共享）</td>
+<td>是群体共识，不是某个人的私有理解</td>
+<td>个人笔记式的分类不算本体</td>
+</tr>
+</tbody></table>
+<p>所以最通俗的比喻是：<strong>本体是一份给机器看的《行业词典 + 语法书 + 交规》</strong>。词典告诉你有哪些词，语法书告诉你这些词怎么组合才合法，交规告诉你哪些组合是不允许出现的。</p>
+<h2 id="2-2-打开看：本体里到底装了什么"><a href="#2-2-打开看：本体里到底装了什么" class="headerlink" title="2.2 打开看：本体里到底装了什么"></a>2.2 打开看：本体里到底装了什么</h2><p>从形式上看，一个本体通常写成五元组：</p>
+<p>$$\mathcal{O} = \langle C,\ R,\ F,\ A,\ I \rangle$$</p>
+<p>其中 $C$ 是概念（类）集合，$R$ 是关系集合，$F$ 是函数（一种特殊关系），$A$ 是公理集合，$I$ 是实例集合。</p>
+<p>工程上更常用的是”两层”视角，把本体拆成 <strong>TBox（术语层）</strong> 和 <strong>ABox（断言层）</strong>：</p>
+<p>$$\mathcal{O} = \langle \mathcal{T},\ \mathcal{A} \rangle$$</p>
+<ul>
+<li>$\mathcal{T}$（Terminology Box）：<strong>术语层</strong>——有哪些类、哪些属性、类之间怎么包含、有什么约束。</li>
+<li>$\mathcal{A}$（Assertion Box）：<strong>断言层</strong>——具体哪个对象属于哪个类、哪些对象之间有关系。</li>
+</ul>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">flowchart TB</span><br><span class="line">    subgraph T[&quot;TBox 术语层：什么可以被表达&quot;]</span><br><span class="line">        direction LR</span><br><span class="line">        C1[&quot;类：图书 / 作者 / 订单&quot;] --- C2[&quot;关系：wrote / contains&quot;] --- C3[&quot;公理：每本书至少有一个作者&quot;]</span><br><span class="line">    end</span><br><span class="line">    subgraph A[&quot;ABox 断言层：具体存在什么&quot;]</span><br><span class="line">        direction LR</span><br><span class="line">        I1[&quot;《三体》是一本图书&quot;] --- I2[&quot;刘慈欣 wrote 《三体》&quot;] --- I3[&quot;订单#1024 contains 《三体》&quot;]</span><br><span class="line">    end</span><br><span class="line">    T --&gt;|&quot;约束与校验&quot;| A</span><br><span class="line">    A --&gt;|&quot;违反约束则报错&quot;| T</span><br></pre></td></tr></table></figure>
+
+<p>区分这两层极其重要，因为<strong>本体真正值钱的部分在 TBox</strong>。事实可以随时从数据库里查，但”什么样的说法算合法”这件事，只有 TBox 能告诉你。</p>
+<h2 id="2-3-本体的”超能力”：推理"><a href="#2-3-本体的”超能力”：推理" class="headerlink" title="2.3 本体的”超能力”：推理"></a>2.3 本体的”超能力”：推理</h2><p>如果本体只是把概念列出来，那它和一棵分类树没区别。本体的核心能力是<strong>推理</strong>——把没写出来的知识算出来。</p>
+<p>描述逻辑（Description Logic）是它的数学底座。最基本的两个构造子是：</p>
+<ul>
+<li>概念包含：$C \sqsubseteq D$，读作”$C$ 是 $D$ 的子类”；</li>
+<li>存在量化：$\exists R.C$，读作”存在某个与 $C$ 类对象有 $R$ 关系的对象”。</li>
+</ul>
+<p>有了这两样，很多结论不用人写，机器自己就能推出来。举个最小例子：</p>
+<p>$$<br>\text{精装书} \sqsubseteq \text{图书}, \qquad \text{图书} \sqsubseteq \exists,\text{writtenBy}.\text{作者}<br>$$</p>
+<p>再声明 <code>writtenBy</code> 是 <code>wrote</code> 的逆属性（记作 $R^{-}$），系统就能自动推出：”凡是精装书，都至少有一个作者；且只要知道作者写过它，就知道它由该作者所写。”这就是为什么好的本体能让下游查询、校验、补全都变简单——<strong>规则写一次，处处生效</strong>。</p>
+<blockquote>
+<p>一个真实世界里的例子：SNOMED CT（临床医学术语本体）里有约 35 万个概念，靠的正是这种”定义即推理”的机制。医生录入”左上肢骨折”，系统能自动归入”上肢损伤”，不需要人手工打两个标签。</p>
+</blockquote>
+<h2 id="2-4-那么，它和知识图谱有什么区别？"><a href="#2-4-那么，它和知识图谱有什么区别？" class="headerlink" title="2.4 那么，它和知识图谱有什么区别？"></a>2.4 那么，它和知识图谱有什么区别？</h2><p>这是最容易混淆的一点。有一个流传很广的比喻很好用：</p>
+<blockquote>
+<p><strong>本体是法律条文，知识图谱是判例汇编。</strong></p>
+</blockquote>
+<p>更准确地说，两者是”模式层”与”数据层”的关系：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">flowchart LR</span><br><span class="line">    subgraph L1[&quot;模式层 · 本体（Schema / Ontology）&quot;]</span><br><span class="line">        O1[&quot;类层次：图书 ⊑ 出版物&quot;]</span><br><span class="line">        O2[&quot;属性约束：ISBN 唯一&quot;]</span><br><span class="line">        O3[&quot;公理：每本书至少一个作者&quot;]</span><br><span class="line">    end</span><br><span class="line">    subgraph L2[&quot;数据层 · 知识图谱（Facts / KG）&quot;]</span><br><span class="line">        K1[&quot;(三体, 类型, 图书)&quot;]</span><br><span class="line">        K2[&quot;(三体, ISBN, 9787...)&quot;]</span><br><span class="line">        K3[&quot;(刘慈欣, 写了, 三体)&quot;]</span><br><span class="line">    end</span><br><span class="line">    L1 --&gt;|&quot;定义合法形状&quot;| L2</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>本体（Ontology）</th>
+<th>知识图谱（Knowledge Graph）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>所在层次</td>
+<td>模式层 / 术语层</td>
+<td>数据层 / 实例层</td>
+</tr>
+<tr>
+<td>回答的问题</td>
+<td>“<strong>什么可以被表达</strong>、怎么说才合法”</td>
+<td>“<strong>具体发生了什么</strong>“</td>
+</tr>
+<tr>
+<td>形式</td>
+<td>OWL / RDFS / SHACL：类、属性、公理</td>
+<td>三元组 $(s, p, o)$，规模可达百亿级</td>
+</tr>
+<tr>
+<td>变更成本</td>
+<td>高，需评审与版本治理</td>
+<td>低，可持续增量写入</td>
+</tr>
+<tr>
+<td>主要维护者</td>
+<td>领域专家 + 知识工程师</td>
+<td>数据管道、抽取模型、业务系统</td>
+</tr>
+<tr>
+<td>类比</td>
+<td>词典 + 语法书 + 交规</td>
+<td>案例库 + 事实台账</td>
+</tr>
+<tr>
+<td>失败模式</td>
+<td>建得太细，没人用；建得太粗，没约束力</td>
+<td>噪声、缺失、实体重复</td>
+</tr>
+</tbody></table>
+<p>需要说明的是：<strong>实践中两者常常被打包在一起</strong>。绝大多数被称为”知识图谱”的系统，内部都含有一个本体（哪怕只是一个轻量词表）；而一个只有本体、没有实例的文件，通常叫”词表”或”术语体系”。所以更严谨的说法不是”本体 vs 知识图谱”，而是”<strong>知识图谱 = 本体 + 实例数据 + 推理/查询能力</strong>“。</p>
+<p>再补三个常见误区：</p>
+<ol>
+<li><strong>本体 ≠ 一棵分类树。</strong> 树只有 is-a 一种关系，而本体要处理 part-of、caused-by、owned-by 等多种关系，还要处理”同义””反义””互斥”。</li>
+<li><strong>本体 ≠ 数据库表结构。</strong> 表结构描述”数据怎么存”，本体描述”世界怎么理解”。表结构通常不允许你做逻辑推理，本体可以。</li>
+<li><strong>本体 ≠ 越全越好。</strong> 本体是有使用边界的工程件，”够用且稳定”远比”完整且没人维护”有价值。</li>
+</ol>
+<hr>
+<h1 id="三、方法论：把”专家的脑子”变成一份可维护的文件"><a href="#三、方法论：把”专家的脑子”变成一份可维护的文件" class="headerlink" title="三、方法论：把”专家的脑子”变成一份可维护的文件"></a>三、方法论：把”专家的脑子”变成一份可维护的文件</h1><p>本体构建不是”坐下来画图”，它是有成熟方法论的工程活动。过去三十年，学界沉淀了一批方法：TOVE（1995）、Uschold &amp; King 的企业本体法（1995）、METHONTOLOGY（1997）、On-To-Knowledge（2002）、NeOn（2009）、SAMOD（敏捷法，2010 年代中期），以及近几年在工业界用得很多的 LOT（Linked Open Terms，2022）。</p>
+<p>这些方法的名字五花八门，但骨架高度一致。可以归纳成六个步骤：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">flowchart TD</span><br><span class="line">    S1[&quot;① 定目标：写下能力问题 CQ&quot;] --&gt; S2[&quot;② 找现成：复用 schema.org / 行业标准&quot;]</span><br><span class="line">    S2 --&gt; S3[&quot;③ 概念化：术语表 → 类层次 → 关系 → 约束&quot;]</span><br><span class="line">    S3 --&gt; S4[&quot;④ 形式化：写成 OWL / JSON-LD / 图库 schema&quot;]</span><br><span class="line">    S4 --&gt; S5[&quot;⑤ 评估：推理一致性 + CQ 覆盖率 + 专家评审&quot;]</span><br><span class="line">    S5 --&gt;|&quot;不通过，回炉&quot;| S3</span><br><span class="line">    S5 --&gt; S6[&quot;⑥ 发布与演化：版本号、变更日志、回归用例&quot;]</span><br><span class="line">    S6 --&gt;|&quot;新需求进来&quot;| S1</span><br></pre></td></tr></table></figure>
+
+<h2 id="步骤一览"><a href="#步骤一览" class="headerlink" title="步骤一览"></a>步骤一览</h2><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做什么</th>
+<th>关键产出</th>
+<th>常见坑</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>① 定目标与范围</td>
+<td>用”能力问题”（Competency Question, CQ）描述本体必须能回答什么，划定领域边界</td>
+<td>10–30 条 CQ + 明确的不做什么</td>
+<td>一上来就画类图，最后做了个没人用的艺术品</td>
+</tr>
+<tr>
+<td>② 复用调研</td>
+<td>查 schema.org、行业标准（如医疗 SNOMED、金融 FIBO）、已有词表</td>
+<td>复用清单与映射表</td>
+<td>重复造轮子，或生搬硬套别人的粒度</td>
+</tr>
+<tr>
+<td>③ 概念化</td>
+<td>抽术语 → 建类层次 → 定关系 → 定基数与约束 → 写自然语言定义</td>
+<td>术语表、概念模型图、约束清单</td>
+<td>is-a 与 part-of 混用；同层概念不同粒度</td>
+</tr>
+<tr>
+<td>④ 形式化</td>
+<td>用 OWL/RDFS/SHACL 或图数据库 schema 编码；选定命名空间与命名规范</td>
+<td><code>.ttl</code> / <code>.owl</code> / schema 文件</td>
+<td>为了”表达力”用满 OWL 构造子，导致推理器跑不动</td>
+</tr>
+<tr>
+<td>⑤ 评估</td>
+<td>逻辑一致性检查、CQ 覆盖测试、专家评审、与数据比对</td>
+<td>评估报告 + 修订记录</td>
+<td>只做”看着像”，不做可执行测试</td>
+</tr>
+<tr>
+<td>⑥ 发布与演化</td>
+<td>版本管理、变更日志、弃用（deprecation）机制、注册发布</td>
+<td>带版本号的本体包</td>
+<td>没有版本，谁都不敢改，最后烂尾</td>
+</tr>
+</tbody></table>
+<h2 id="三个值得单独说的细节"><a href="#三个值得单独说的细节" class="headerlink" title="三个值得单独说的细节"></a>三个值得单独说的细节</h2><p><strong>（1）能力问题是本体的”验收标准”。</strong></p>
+<p>CQ 就是”用自然语言写出本体上线后必须能回答的问题”。比如书店场景的 CQ 可以是：”某个作者写过哪些书？””某个分类下有哪些书？”。它的作用是把”这个本体做得好不好”从审美判断变成可测量的验证：</p>
+<p>$$\text{Coverage} = \frac{|,\text{CQ}<em>{\text{能被正确回答}},|}{|,\text{CQ}</em>{\text{全部}},|}$$</p>
+<p>一般要求覆盖率达到 90% 以上，且每一条 CQ 都要有对应的自动化测试用例（SPARQL 查询或图查询）。这一步做好了，本体的迭代就有了”回归测试”。</p>
+<p><strong>（2）粒度：本体的第一号难题。</strong></p>
+<p>同样是”书”，你至少有三档粒度可选：只建 <code>Book</code> 一个类；建 <code>Book ⊐ 电子书 / 纸质书</code>；建 <code>Book ⊐ 平装 / 精装 / 电子书 / 有声书</code>，每一档再带不同的属性。</p>
+<p>没有标准答案，判断依据是 CQ：<strong>如果没有任何 CQ 需要区分，就不要区分。</strong> 类分得越细，维护成本越高、实例标注越难、跨系统对齐越痛苦。经验法则是”<strong>按查询需求分层，而不是按现实世界的丰富程度分层</strong>“。</p>
+<p><strong>（3）命名与定义规范，比你想的重要。</strong></p>
+<p>三条铁律：类名用单数名词（<code>Book</code> 而不是 <code>Books</code>）；关系名用动词或”动词+介词”（<code>writtenBy</code> 而不是 <code>author</code>）；每个类都要有一句自然语言定义，写清”它是什么、不是什么”。最后这一条看似多余，其实是防止两个专家对同一个类名有不同理解——<strong>歧义是本体最大的敌人</strong>，而定义是唯一的解药。</p>
+<hr>
+<h1 id="四、真正的难点在哪里"><a href="#四、真正的难点在哪里" class="headerlink" title="四、真正的难点在哪里"></a>四、真正的难点在哪里</h1><p>方法论看起来清晰，落地时却处处是坑。以下五个是 Agent 场景里最常撞上的。</p>
+<h2 id="4-1-概念边界：is-a-还是-part-of？"><a href="#4-1-概念边界：is-a-还是-part-of？" class="headerlink" title="4.1 概念边界：is-a 还是 part-of？"></a>4.1 概念边界：is-a 还是 part-of？</h2><p>最经典的错误是把”部分”当成”子类”。<code>车轮</code> 不是 <code>汽车</code> 的子类，是它的组成部分。这两者在推理上完全不同：</p>
+<p>$$<br>C \sqsubseteq D ;\Rightarrow; C \text{ 继承 } D \text{ 的全部属性}, \qquad<br>\text{partOf}(C, D) ;\not\Rightarrow; C \sqsubseteq D<br>$$</p>
+<p>如果把 part-of 错写成 is-a，系统会推出”车轮也有发动机、也能载人”这类荒谬结论，而且<strong>错误会沿着类层次向下传播</strong>，越晚发现越难修。</p>
+<p>同类问题还有：多重继承导致的冲突（”会飞的企鹅”该怎么归类）、角色与类型混淆（”张三是医生”是类型，”张三此刻是值班医生”是角色）、时间维度的变化（同一个人去年是学生今年是职员，本体该怎么表达）。</p>
+<h2 id="4-2-多模态：当”图片里的猫”和”文本里的猫”不是同一个节点"><a href="#4-2-多模态：当”图片里的猫”和”文本里的猫”不是同一个节点" class="headerlink" title="4.2 多模态：当”图片里的猫”和”文本里的猫”不是同一个节点"></a>4.2 多模态：当”图片里的猫”和”文本里的猫”不是同一个节点</h2><p>Agent 要处理的不再只是文本。图片、视频、音频、传感器读数、3D 场景都要进同一个知识结构，于是出现一个根本问题：<strong>不同模态对同一概念的表示如何对齐？</strong></p>
+<p>典型做法是把各模态实体映射到同一个向量空间，用相似度判定是否指同一对象：</p>
+<p>$$<br>\text{sim}(e_m, e_n) = \cos!\left(\mathbf{v}(e_m),, \mathbf{v}(e_n)\right)<br>= \frac{\mathbf{v}(e_m)\cdot \mathbf{v}(e_n)}{\lVert \mathbf{v}(e_m)\rVert,\lVert \mathbf{v}(e_n)\rVert}<br>$$</p>
+<p>当 $\text{sim} &gt; \tau$ 时判为同一实体（$\tau$ 为阈值，通常需要按模态分别标定）。难点在于：</p>
+<ul>
+<li><strong>粒度不对称</strong>：一段视频可能同时包含”人””车””街道”三个层级，而文本只提到”交通事故”这个事件；</li>
+<li><strong>模态特有的属性无处安放</strong>：图像有构图、音频有音色，这些属性在纯文本本体里根本没有槽位；</li>
+<li><strong>标注成本差异巨大</strong>：文本实体标注便宜，图像区域标注贵十倍以上，导致多模态本体天生”偏科”。</li>
+</ul>
+<p>工程上的务实解法是<strong>分层建模</strong>：用统一的上层本体（upper ontology）管”事件—参与者—时间—地点”这类跨模态骨架，各模态的细粒度属性放在”模态专属视图”里，通过 <code>depicts</code> / <code>mentionedIn</code> 之类的桥接关系连起来。</p>
+<h2 id="4-3-关系挖掘：从”共现”到”因果”的鸿沟"><a href="#4-3-关系挖掘：从”共现”到”因果”的鸿沟" class="headerlink" title="4.3 关系挖掘：从”共现”到”因果”的鸿沟"></a>4.3 关系挖掘：从”共现”到”因果”的鸿沟</h2><p>本体里的关系不能靠人一条条写，必须从数据里挖。这一环节的技术栈大致是：命名实体识别 → 实体链接 → 关系抽取 → 事件抽取 → 关系归一。</p>
+<p>关系抽取本质上是一个分类/打分问题，给定头尾实体 $(s, o)$，判断关系 $r$ 的成立概率：</p>
+<p>$$<br>P(r \mid s, o) = \operatorname{softmax}!\left(\mathbf{W},\mathbf{h}_{s,o} + \mathbf{b}\right)_r<br>$$</p>
+<p>难点有三个：</p>
+<ol>
+<li><strong>噪声</strong>。远程监督（distant supervision）用知识库自动标注语料，召回高但错标率可达三成以上，”刘慈欣写了《三体》影评”会被标成”刘慈欣写了《三体》”。</li>
+<li><strong>隐式关系</strong>。”他连续三年没回家过年”里没有”冲突”这个词，但存在冲突关系。文本蕴含类关系对模型仍然很难。</li>
+<li><strong>n 元关系</strong>。三元组只能表达”二元关系”。”张三在 2024 年 3 月以 500 万把房子卖给李四”是五元关系，硬塞进三元组会丢失信息，需要”事件中心化”的重构（把整个交易变成一个事件节点，各方通过角色关系连上去）。</li>
+</ol>
+<p>另一个绕不开的技术是<strong>表示学习</strong>。像 TransE 这类模型把关系当作向量空间里的平移：</p>
+<p>$$<br>f_r(h, t) = -\lVert \mathbf{h} + \mathbf{r} - \mathbf{t}\rVert_{1/2}<br>$$</p>
+<p>它的好处是能对缺失关系做预测（链接预测），坏处是只能处理一对一关系，遇到”一对多””多对多”会挤在一起。所以现代系统通常是”规则 + 表示学习”混合使用。</p>
+<h2 id="4-4-实体对齐与消歧：同一个东西有三个名字"><a href="#4-4-实体对齐与消歧：同一个东西有三个名字" class="headerlink" title="4.4 实体对齐与消歧：同一个东西有三个名字"></a>4.4 实体对齐与消歧：同一个东西有三个名字</h2><p>“刘慈欣””Liu Cixin””大刘”是同一人；”苹果”可能是水果、公司或唱片公司。跨源融合时，实体对齐的准确率直接决定整个图谱的质量：</p>
+<p>$$<br>\mathcal{M}^{*} = \arg\max_{\mathcal{M}} \sum_{(e_i, e_j) \in \mathcal{M}} \text{sim}(e_i, e_j)<br>\quad \text{s.t.} \quad \text{sim}(e_i, e_j) \ge \tau<br>$$</p>
+<p>难点是不平衡：<strong>误合并（把两个不同的人当成一个）的代价，远高于漏合并</strong>。前者会污染所有下游推理，后者只是少了一条边。因此工程上宁可保守，并且必须保留”合并可回滚”的机制。</p>
+<h2 id="4-5-大模型带来的新麻烦"><a href="#4-5-大模型带来的新麻烦" class="headerlink" title="4.5 大模型带来的新麻烦"></a>4.5 大模型带来的新麻烦</h2><p>把 LLM 拉进本体构建流程，效率能提升一个数量级，但同时引入了四种新风险：</p>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>表现</th>
+<th>缓解手段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>幻觉式上位词</strong></td>
+<td>模型自信地给出”<code>合同 ⊑ 文件</code>“这类看似合理但业务上错误的分类</td>
+<td>所有新增公理必须过推理机一致性检查 + 人工抽检</td>
+</tr>
+<tr>
+<td><strong>Schema 漂移</strong></td>
+<td>每批新数据都让模型自己加类，三个月后本体长出 800 个同义类</td>
+<td>强制复用：新类必须先检索是否已存在等价类</td>
+</tr>
+<tr>
+<td><strong>过度自信的抽取</strong></td>
+<td>抽取结果不带置信度，错误直接入库</td>
+<td>必须输出置信度，低于阈值进人工队列</td>
+</tr>
+<tr>
+<td><strong>评估失真</strong></td>
+<td>模型自评”这个本体很好”，却没测过任何一条 CQ</td>
+<td>用 CQ 覆盖率 + 约束违反率做客观指标</td>
+</tr>
+</tbody></table>
+<p>还有一个纯技术性的隐患：<strong>一致性检查的复杂度</strong>。本体规模上去以后，推理机的耗时是非线性的，某些 OWL 2 构造子（如基数约束 + 析取）会让推理直接退化。所以成熟团队都遵循”<strong>用最弱的表达力解决当前问题</strong>“的原则：能用一个 SHACL 约束搞定的，绝不引入复杂的 OWL 公理。</p>
+<blockquote>
+<p>一句坦白话：本体构建的难点，80% 不在技术，而在<strong>共识</strong>。技术只决定你能不能写下来，共识决定写下来的东西有没有人用。</p>
+</blockquote>
+<hr>
+<h1 id="五、最小案例：给一家小书店的-Agent-建本体"><a href="#五、最小案例：给一家小书店的-Agent-建本体" class="headerlink" title="五、最小案例：给一家小书店的 Agent 建本体"></a>五、最小案例：给一家小书店的 Agent 建本体</h1><p>道理讲完了，我们动手做一个。目标不是做一个”完备”的本体，而是做一个<strong>刚好够用、可以跑通</strong>的。整个案例只有 6 个类、5 个关系，30 分钟内能搭完。</p>
+<blockquote>
+<p>场景：一家独立书店上线了客服 Agent”书虫”。它能查书、推荐书、回答订单问题。<br>说明：下文的书名、ISBN、价格均为演示用示例数据，不代表真实出版物信息。</p>
+</blockquote>
+<h2 id="第-①-步：写下能力问题（先别画图！）"><a href="#第-①-步：写下能力问题（先别画图！）" class="headerlink" title="第 ① 步：写下能力问题（先别画图！）"></a>第 ① 步：写下能力问题（先别画图！）</h2><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>能力问题</th>
+<th>为什么需要它</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CQ1</td>
+<td>某位作者写过哪些书？</td>
+<td>支撑”作者维度”的推荐与查询</td>
+</tr>
+<tr>
+<td>CQ2</td>
+<td>某本书是谁写的、哪家社出的、哪年出的？</td>
+<td>支撑书籍详情回答</td>
+</tr>
+<tr>
+<td>CQ3</td>
+<td>某个读者买过哪些书？</td>
+<td>支撑订单与复购推荐</td>
+</tr>
+<tr>
+<td>CQ4</td>
+<td>某个分类下有哪些书？</td>
+<td>支撑”科幻类有什么推荐”这类浏览式提问</td>
+</tr>
+</tbody></table>
+<p>这四条 CQ 就是我们的验收标准。<strong>没有 CQ 支撑的建模动作，一律不做。</strong></p>
+<h2 id="第-②-步：先找现成的"><a href="#第-②-步：先找现成的" class="headerlink" title="第 ② 步：先找现成的"></a>第 ② 步：先找现成的</h2><p>不用从零开始。schema.org 里已经有 <code>Book</code>、<code>Person</code>、<code>Organization</code>、<code>Order</code> 这几个概念，Dublin Core 里有 <code>creator</code>、<code>date</code>、<code>publisher</code>。我们的做法是：<strong>类名尽量对齐 schema.org，只在业务特有的地方扩展</strong>。这样未来接入搜索引擎、电商平台时，数据能直接复用。</p>
+<h2 id="第-③-步：概念化——三类清单"><a href="#第-③-步：概念化——三类清单" class="headerlink" title="第 ③ 步：概念化——三类清单"></a>第 ③ 步：概念化——三类清单</h2><p><strong>类（Class）</strong>：6 个，都是单数名词。</p>
+<table>
+<thead>
+<tr>
+<th>类</th>
+<th>自然语言定义</th>
+<th>对齐</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Book</code> 图书</td>
+<td>可售卖的出版物单册，有唯一 ISBN</td>
+<td>schema:Book</td>
+</tr>
+<tr>
+<td><code>Author</code> 作者</td>
+<td>创作图书的自然人</td>
+<td>schema:Person</td>
+</tr>
+<tr>
+<td><code>Publisher</code> 出版社</td>
+<td>出版图书的机构</td>
+<td>schema:Organization</td>
+</tr>
+<tr>
+<td><code>Reader</code> 读者</td>
+<td>在本店注册并有购买行为的自然人</td>
+<td>schema:Person</td>
+</tr>
+<tr>
+<td><code>Order</code> 订单</td>
+<td>一次交易记录，含下单时间与总金额</td>
+<td>schema:Order</td>
+</tr>
+<tr>
+<td><code>Genre</code> 分类</td>
+<td>图书的内容类别，如科幻、历史</td>
+<td>schema:Genre</td>
+</tr>
+</tbody></table>
+<p><strong>关系（Object Property）</strong>：5 个，全部是动宾结构。</p>
+<table>
+<thead>
+<tr>
+<th>关系</th>
+<th>定义域 → 值域</th>
+<th>逆关系</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>wrote</code> 写作</td>
+<td>Author → Book</td>
+<td><code>writtenBy</code></td>
+<td>一本书可有多作者（多对多）</td>
+</tr>
+<tr>
+<td><code>published</code> 出版</td>
+<td>Publisher → Book</td>
+<td><code>publishedBy</code></td>
+<td>一社可出多书（一对多）</td>
+</tr>
+<tr>
+<td><code>placed</code> 下单</td>
+<td>Reader → Order</td>
+<td><code>placedBy</code></td>
+<td>一读者可有多单</td>
+</tr>
+<tr>
+<td><code>contains</code> 包含</td>
+<td>Order → Book</td>
+<td><code>inOrder</code></td>
+<td>一单可含多书</td>
+</tr>
+<tr>
+<td><code>hasGenre</code> 属于</td>
+<td>Book → Genre</td>
+<td><code>genreOf</code></td>
+<td>一书可多分类</td>
+</tr>
+</tbody></table>
+<p><strong>属性（Data Property）</strong>：只留必要的。</p>
+<p><code>Book</code>：<code>isbn</code>（字符串，唯一）、<code>title</code>、<code>pubYear</code>（整数）、<code>price</code>（小数）<br><code>Order</code>：<code>orderNo</code>（唯一）、<code>orderDate</code>（日期）、<code>amount</code>（小数）<br><code>Reader</code>：<code>nickname</code>、<code>memberLevel</code>（枚举：普通/银卡/金卡）</p>
+<p><strong>公理（Axiom）</strong>：只写三条，够用就好。</p>
+<ol>
+<li>每本书至少有一个作者：$\text{Book} \sqsubseteq \exists,\text{writtenBy}.\text{Author}$</li>
+<li><code>isbn</code> 唯一：$\text{Book} \sqsubseteq\ (\leq!1,\text{isbn})$，即一本书最多有一个 ISBN</li>
+<li><code>wrote</code> 与 <code>writtenBy</code> 互逆：$\text{writtenBy} \equiv \text{wrote}^{-}$</li>
+</ol>
+<h2 id="第-④-步：形式化——写成机器能读的东西"><a href="#第-④-步：形式化——写成机器能读的东西" class="headerlink" title="第 ④ 步：形式化——写成机器能读的东西"></a>第 ④ 步：形式化——写成机器能读的东西</h2><p>先看结构图（这就是”本体图”，注意箭头方向表示关系指向）：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">flowchart LR</span><br><span class="line">    Author[&quot;作者 Author&quot;] -- &quot;wrote 写作&quot; --&gt; Book[&quot;图书 Book&quot;]</span><br><span class="line">    Publisher[&quot;出版社 Publisher&quot;] -- &quot;published 出版&quot; --&gt; Book</span><br><span class="line">    Reader[&quot;读者 Reader&quot;] -- &quot;placed 下单&quot; --&gt; Order[&quot;订单 Order&quot;]</span><br><span class="line">    Order -- &quot;contains 包含&quot; --&gt; Book</span><br><span class="line">    Book -- &quot;hasGenre 属于&quot; --&gt; Genre[&quot;分类 Genre&quot;]</span><br></pre></td></tr></table></figure>
+
+<p>再看 Turtle（RDF 的常用写法，可读性最好）：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line">@prefix ex:   &lt;http://example.org/bookstore#&gt; .</span><br><span class="line">@prefix owl:  &lt;http://www.w3.org/2002/07/owl#&gt; .</span><br><span class="line">@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .</span><br><span class="line">@prefix xsd:  &lt;http://www.w3.org/2001/XMLSchema#&gt; .</span><br><span class="line"></span><br><span class="line"># ---------- TBox：类 ----------</span><br><span class="line">ex:Book      a owl:Class ; rdfs:label &quot;图书&quot; .</span><br><span class="line">ex:Author    a owl:Class ; rdfs:label &quot;作者&quot; .</span><br><span class="line">ex:Publisher a owl:Class ; rdfs:label &quot;出版社&quot; .</span><br><span class="line">ex:Order     a owl:Class ; rdfs:label &quot;订单&quot; .</span><br><span class="line">ex:Reader    a owl:Class ; rdfs:label &quot;读者&quot; .</span><br><span class="line">ex:Genre     a owl:Class ; rdfs:label &quot;分类&quot; .</span><br><span class="line"></span><br><span class="line"># ---------- TBox：关系 ----------</span><br><span class="line">ex:wrote a owl:ObjectProperty ;</span><br><span class="line">    rdfs:domain ex:Author ; rdfs:range ex:Book .</span><br><span class="line"></span><br><span class="line">ex:writtenBy a owl:ObjectProperty ;</span><br><span class="line">    owl:inverseOf ex:wrote .</span><br><span class="line"></span><br><span class="line">ex:contains a owl:ObjectProperty ;</span><br><span class="line">    rdfs:domain ex:Order ; rdfs:range ex:Book .</span><br><span class="line"></span><br><span class="line"># ---------- TBox：属性 ----------</span><br><span class="line">ex:isbn a owl:DatatypeProperty ;</span><br><span class="line">    rdfs:domain ex:Book ; rdfs:range xsd:string .</span><br><span class="line"></span><br><span class="line"># ---------- TBox：公理（每本书至少有一个作者） ----------</span><br><span class="line">ex:Book rdfs:subClassOf [</span><br><span class="line">    a owl:Restriction ;</span><br><span class="line">    owl:onProperty ex:writtenBy ;</span><br><span class="line">    owl:someValuesFrom ex:Author</span><br><span class="line">] .</span><br></pre></td></tr></table></figure>
+
+<h2 id="第-⑤-步：灌入几条实例，验证推理"><a href="#第-⑤-步：灌入几条实例，验证推理" class="headerlink" title="第 ⑤ 步：灌入几条实例，验证推理"></a>第 ⑤ 步：灌入几条实例，验证推理</h2><p>ABox 只写三条事实（注意**故意不写”《三体》的作者是谁”**）：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">ex:liucixin a ex:Author ; rdfs:label &quot;刘慈欣&quot; .</span><br><span class="line">ex:santi    a ex:Book ;</span><br><span class="line">    rdfs:label &quot;三体（示例）&quot; ;</span><br><span class="line">    ex:isbn &quot;9787000000001&quot; .</span><br><span class="line">ex:liucixin ex:wrote ex:santi .</span><br></pre></td></tr></table></figure>
+
+<p>现在跑一次推理。因为 <code>writtenBy</code> 是 <code>wrote</code> 的逆属性，推理机会自动补出一条新事实：</p>
+<p>$$<br>\text{liucixin}\ \text{wrote}\ \text{santi} ;\vdash; \text{santi}\ \text{writtenBy}\ \text{liucixin}<br>$$</p>
+<p>这条新事实没人手工写过，但可以直接回答 CQ2（”这本书是谁写的”）。同理，如果再加一条 <code>santi a ex:Book</code> 但没有任何作者，<strong>推理机会报错</strong>——这正是我们要的：<strong>本体在数据入库时就替你把错误拦住了</strong>。</p>
+<p>用四个 CQ 做验收：</p>
+<table>
+<thead>
+<tr>
+<th>CQ</th>
+<th>能否回答</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CQ1 某作者写过哪些书</td>
+<td>✅</td>
+<td><code>wrote</code> 直接查，或用逆关系反查</td>
+</tr>
+<tr>
+<td>CQ2 书的作者/出版社/年份</td>
+<td>✅</td>
+<td><code>writtenBy</code> + <code>publishedBy</code> + <code>pubYear</code></td>
+</tr>
+<tr>
+<td>CQ3 某读者买过哪些书</td>
+<td>✅</td>
+<td><code>placed</code> → <code>contains</code> 两跳</td>
+</tr>
+<tr>
+<td>CQ4 某分类下有哪些书</td>
+<td>✅</td>
+<td><code>hasGenre</code> 直接查</td>
+</tr>
+</tbody></table>
+<p>覆盖率 4/4 = 100%，一致性检查通过，本体可以发布了。</p>
+<h2 id="第-⑥-步：接到-Agent-上——本体真正开始干活"><a href="#第-⑥-步：接到-Agent-上——本体真正开始干活" class="headerlink" title="第 ⑥ 步：接到 Agent 上——本体真正开始干活"></a>第 ⑥ 步：接到 Agent 上——本体真正开始干活</h2><p>这一步是很多人忽略的：本体建完不是放进文档里吃灰，而是要在 Agent 的运行链路上”卡位”。它有四个落点：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">flowchart TB</span><br><span class="line">    U[&quot;用户提问&quot;] --&gt; R[&quot;① 意图路由：命中本体里的哪个类/关系&quot;]</span><br><span class="line">    R --&gt; T[&quot;② 工具调用：参数受本体约束&quot;]</span><br><span class="line">    T --&gt; Q[&quot;③ 查询生成：谓词只能来自本体白名单&quot;]</span><br><span class="line">    Q --&gt; V[&quot;④ 结果校验：SHACL/OWL 检查后再输出&quot;]</span><br><span class="line">    V --&gt; A[&quot;回答用户&quot;]</span><br><span class="line">    V --&gt;|&quot;校验失败&quot;| F[&quot;回退：追问或声明不确定&quot;]</span><br></pre></td></tr></table></figure>
+
+<p>具体怎么”卡”：</p>
+<p><strong>（1）工具参数用本体约束。</strong> <code>search_books(genre, pubYearFrom, authorName)</code> 里的 <code>genre</code> 不要用自由字符串，而是声明枚举 <code>[&quot;科幻&quot;,&quot;历史&quot;,&quot;童书&quot;,&quot;文学&quot;]</code>——这个枚举就是 <code>Genre</code> 类的实例列表。模型无法凭空编出”玄幻言情”这种店里不存在的分类。</p>
+<p><strong>（2）把自然语言映射成模板查询。</strong> 用户问”刘慈欣 2020 年后写的书”，Agent 不该自由生成 SQL/SPARQL，而应该从<strong>预先审核过的模板库</strong>里选一个，只填参数：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">SELECT ?book ?year WHERE &#123;</span><br><span class="line">  ?a rdfs:label &quot;刘慈欣&quot; .</span><br><span class="line">  ?a ex:wrote ?book .</span><br><span class="line">  ?book ex:pubYear ?year .</span><br><span class="line">  FILTER(?year &gt;= 2020)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>谓词 <code>ex:wrote</code>、<code>ex:pubYear</code> 全部来自本体白名单。<strong>这从机制上封死了”编造字段”的可能</strong>——上一节开篇那个”编造库存”的 bug，就是在这个环节被消灭的。</p>
+<p><strong>（3）输出前做一次校验。</strong> 模型生成的答案如果是结构化数据，先过一遍 SHACL 形状检查：ISBN 是不是 13 位、价格是不是正数、订单号是否存在。不合格就重试或降级。</p>
+<p><strong>（4）长期记忆也用这套结构存。</strong> Agent 记住”这位用户偏好科幻、介意译本”，最好存成 <code>(user_1, prefersGenre, 科幻)</code> 这样的三元组，而不是一段自由文本。结构化记忆的可检索性、可更新性都远好于文本堆叠。</p>
+<h2 id="这个案例教会我们什么"><a href="#这个案例教会我们什么" class="headerlink" title="这个案例教会我们什么"></a>这个案例教会我们什么</h2><p>回头看，真正让整个流程跑通的，不是那 20 行代码，而是<strong>第 ① 步的四条 CQ</strong>和<strong>第 ③ 步的三条公理</strong>。前者定义了”够用”的边界，后者提供了推理的杠杆。</p>
+<p>如果这家书店明天要加”二手书”业务，正确做法不是新建一个 <code>UsedBook</code> 类到处改，而是问一句：<strong>有哪条 CQ 需要区分新旧？</strong> 如果只是”能不能查到品相”，那加一个 <code>condition</code> 属性就够了；只有当”二手书不能参与满减”这类规则出现时，才值得引入新的类。这就是本体演化的日常决策方式。</p>
+<hr>
+<h1 id="六、写给实践者的五条建议"><a href="#六、写给实践者的五条建议" class="headerlink" title="六、写给实践者的五条建议"></a>六、写给实践者的五条建议</h1><ol>
+<li><strong>从 CQ 开始，不要从类图开始。</strong> 先写”必须能回答的 20 个问题”，再决定要建什么类。这是投入产出比最高的一条。</li>
+<li><strong>先复用，再自建。</strong> schema.org、行业标准词表、公司已有的数据字典，能对齐就对齐。对齐带来的互操作性，远大于”自建更贴合”的那点舒适感。</li>
+<li><strong>用最弱的表达力。</strong> 能用一个枚举解决的，不要建类；能用 SHACL 约束解决的，不要写 OWL 公理。表达力越强，推理越慢，维护越难。</li>
+<li><strong>把本体当代码管。</strong> 进 Git、写变更日志、跑自动化 CQ 测试、留弃用标记。没有版本管理的本体，半年后没人敢碰。</li>
+<li><strong>接受”不完美但有人在用”。</strong> 本体的价值来自被使用，而不是来自完备。一个只有 30 个类但每天被 Agent 调用上千次的小本体，胜过一个有 3000 个类但躺在 Confluence 里的”企业知识体系”。</li>
+</ol>
+<hr>
+<h1 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h1><p>从亚里士多德的十范畴，到 OWL 的一个公理；从专家手写 Cyc 的执念，到大模型自动抽取的流水线——本体论这两千多年其实只做了一件事：<strong>给”世界该怎么被描述”这件事，找一套大家都能接受的答案</strong>。</p>
+<p>大模型让机器学会了说话，但它仍然需要一个”什么说法算对”的坐标系。这个坐标系，就是本体。</p>
+
+          
+          
+          
+          
+          
+          
+      
+    </div>
+
+    
+    
+    
+      <footer class="post-footer">
+        <div class="post-eof"></div>
+      </footer>
+  </article>
+  
+  
+  
+
       
   
   
@@ -1034,95 +1628,6 @@
   
   
 
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="default">
-    <link itemprop="mainEntityOfPage" href="https://imonce.github.io/2026/07/19/面向Agent的强化学习前沿/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/C_Meng.png">
-      <meta itemprop="name" content="C_Meng">
-      <meta itemprop="description" content="This site is primarily used for personal note-taking, and some content are from open access, with sources clearly indicated. If there are any copyright issues, please feel free to contact us. 本站主要用于个人笔记记录，存在部分内容引用，均已表明出处，如存在版权问题，敬请联系。">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="C_Meng PSNA">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2026/07/19/面向Agent的强化学习前沿/" class="post-title-link" itemprop="url">面向 Agent 的强化学习：从 GRPO 到 Agentic RL</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">Posted on</span>
-
-              <time title="Created: 2026-07-19 19:49:45" itemprop="dateCreated datePublished" datetime="2026-07-19T19:49:45+08:00">2026-07-19</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">Edited on</span>
-                <time title="Modified: 2026-11-11 15:27:18" itemprop="dateModified" datetime="2026-11-11T15:27:18+08:00">2026-11-11</time>
-              </span>
-
-          
-  
-  <span class="post-meta-item">
-    
-      <span class="post-meta-item-icon">
-        <i class="far fa-comment"></i>
-      </span>
-      <span class="post-meta-item-text">Valine: </span>
-    
-    <a title="valine" href="/2026/07/19/面向Agent的强化学习前沿/#valine-comments" itemprop="discussionUrl">
-      <span class="post-comments-count valine-comment-count" data-xid="/2026/07/19/面向Agent的强化学习前沿/" itemprop="commentCount"></span>
-    </a>
-  </span>
-  
-  
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <blockquote>
-<p>Agent 的 RL 不是”把 RLHF 用在多轮对话上”。它的奖励稀疏、horizon 长、环境不可微且非平稳、rollout 成本高一个量级——这五点差异，把算法和基础设施都改了。</p>
-</blockquote>
-<h2 id="导语"><a href="#导语" class="headerlink" title="导语"></a>导语</h2><p>2024 年的 RL 后训练主线是 RLHF：偏好对 → 奖励模型 → PPO。2025 年的主线换成 RLVR：可验证奖励 → GRPO → 数学/代码能力跃升。2026 年的主线正在变成 Agentic RL：<strong>让模型在环境里跑几十步，用最终结果做奖励</strong>。</p>
-          <!--noindex-->
-            <div class="post-button">
-              <a class="btn" href="/2026/07/19/面向Agent的强化学习前沿/#more" rel="contents">
-                Read more &raquo;
-              </a>
-            </div>
-          <!--/noindex-->
-        
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
 
   
   <nav class="pagination">
@@ -1194,7 +1699,7 @@
       <div class="site-state-item site-state-posts">
           <a href="/archives/">
         
-          <span class="site-state-item-count">158</span>
+          <span class="site-state-item-count">159</span>
           <span class="site-state-item-name">posts</span>
         </a>
       </div>
@@ -1207,7 +1712,7 @@
       <div class="site-state-item site-state-tags">
             <a href="/tags/">
           
-        <span class="site-state-item-count">270</span>
+        <span class="site-state-item-count">272</span>
         <span class="site-state-item-name">tags</span></a>
       </div>
   </nav>
